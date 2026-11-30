@@ -9,10 +9,12 @@
 /artex-global/artex
 /artex-global/artex.exe
 
-# Frontend build output
+# Frontend build output (local rebuild artifacts)
 /artex-global/web/out/
 /artex-global/web/.next/
-/artex-global/server/webui/dist/
+# NOTA: server/webui/dist/ sí se trackea (webui pre-compilado incluido en el repo
+# para que Android/Termux compile el binario sin necesidad de rebuild de Node.js).
+# Solo se ignora web/out/ porque es una copia intermedia local.
 
 # Go build cache
 /artex-global/dist/

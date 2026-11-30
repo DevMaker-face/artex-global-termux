@@ -1,0 +1,9 @@
+1:"$Sreact.fragment"
+2:I[61304,[],"ClientPageRoot"]
+3:I[64987,["6449","static/chunks/6449-c4ec6d79a8b80eb6.js","4905","static/chunks/4905-78e7fdd850021a7a.js","1106","static/chunks/1106-44f5b6415ce545fb.js","6609","static/chunks/6609-647a941f6bbf32c5.js","3020","static/chunks/3020-e6a793d89880e6ee.js","2032","static/chunks/2032-57bd35968d132c2e.js","9289","static/chunks/9289-05b1346aef2138fd.js","7050","static/chunks/7050-2ad1fea6fc9d666a.js","8729","static/chunks/8729-6398973c1f1e01de.js","1436","static/chunks/1436-bf8ebd7d58c047de.js","1870","static/chunks/1870-04bfa522afe7ce25.js","7793","static/chunks/7793-a1a465a2df56c338.js","6055","static/chunks/6055-af3493d2e9b952a7.js","3704","static/chunks/3704-f71f9aee16c23e06.js","5503","static/chunks/5503-c7732437ee96afe7.js","5802","static/chunks/5802-94ab96f7cbd538fb.js","8724","static/chunks/8724-9a5d756d928afb9f.js","8310","static/chunks/app/(main)/chat/page-8c9f146f6d5aba9e.js"],"default"]
+6:I[90484,[],"OutletBoundary"]
+7:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],null,["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"QSHf8E5REcjI0rzcRg_eH"}
+4:{}
+5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
+8:null

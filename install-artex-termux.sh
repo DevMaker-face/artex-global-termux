@@ -69,13 +69,20 @@ else
     cd "$ARTEX_DIR"
 fi
 
-# Build frontend
-info "Building frontend (Next.js)..."
-cd "$ARTEX_DIR/web"
-npm ci --include=dev
-NEXT_EXPORT=1 npm run build:static
-mkdir -p "$ARTEX_DIR/server/webui/dist"
-rsync -a --delete "$ARTEX_DIR/web/out/" "$ARTEX_DIR/server/webui/dist/"
+# Build frontend (Next.js static export)
+# Si el repo ya trae server/webui/dist/ (webui pre-compilado), se salta el pesado
+# build de Node.js en Android y se compila directo el binario Go con -tags embedui.
+# Solo se reconstruye el frontend si falta el dist.
+if [ -d "$ARTEX_DIR/server/webui/dist" ] && [ "$(find "$ARTEX_DIR/server/webui/dist" -type f 2>/dev/null | wc -l)" -gt 0 ]; then
+    info "Webui pre-compilado detectado en server/webui/dist/ — se salta el build de Node.js"
+else
+    info "No se encontró webui pre-compilado, construyendo Next.js frontend..."
+    cd "$ARTEX_DIR/web"
+    npm ci --include=dev
+    NEXT_EXPORT=1 npm run build:static
+    mkdir -p "$ARTEX_DIR/server/webui/dist"
+    rsync -a --delete "$ARTEX_DIR/web/out/" "$ARTEX_DIR/server/webui/dist/"
+fi
 
 # Build binary
 info "Building Go binary for android/arm64..."
@@ -237,8 +244,13 @@ set -euo pipefail
 "$HOME/stop-artex.sh" 2>/dev/null || true
 cd "$HOME/artex-global"
 git pull
-cd web && npm ci --include=dev && NEXT_EXPORT=1 npm run build:static
-rsync -a --delete "$HOME/artex-global/web/out/" "$HOME/artex-global/server/webui/dist/"
+# Rebuild frontend (saltar si el repo ya trae webui pre-compilado)
+if [ -d "$HOME/artex-global/server/webui/dist" ] && [ "$(find "$HOME/artex-global/server/webui/dist" -type f 2>/dev/null | wc -l)" -gt 0 ]; then
+    echo "Webui pre-compilado presente en el repo — se salta el rebuild de Node.js"
+else
+    cd web && npm ci --include=dev && NEXT_EXPORT=1 npm run build:static
+    rsync -a --delete "$HOME/artex-global/web/out/" "$HOME/artex-global/server/webui/dist/"
+fi
 cd "$HOME/artex-global"
 export CGO_ENABLED=0 GOOS=android GOARCH=arm64 GOSUMDB=sum.golang.org
 BUILD_VERSION=$(git describe --tags --always --dirty 2>/dev/null || echo "dev")

@@ -1,0 +1,120 @@
+1:"$Sreact.fragment"
+a:I[27123,[],"default",1]
+:HL["/_next/static/media/0b78ff376f6b9734-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/723e11e5093b8e80-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/c22e49768d55261c.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ec8abdbe794bcfee.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/f27110d8825a0741.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/f493556a762f9dcd.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/fea0c6ef863f2f98.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/eba9231147484ecf.css","style"]
+:HL["/_next/static/css/ec1cbf7728b6c488.css","style"]
+:HL["/_next/static/css/b9fa7934b9fff7da.css","style"]
+2:Td56,
+    (function () {
+      try {
+        var root = document.documentElement;
+        var PERSISTENCE = {"theme_mode":"client-cookie","theme_preset":"client-cookie","font":"client-cookie","content_layout":"client-cookie","navbar_style":"client-cookie","sidebar_variant":"client-cookie","sidebar_collapsible":"client-cookie"};
+        var DEFAULTS = {"theme_mode":"light","theme_preset":"default","font":"geist","content_layout":"full-width","navbar_style":"sticky","sidebar_variant":"floating","sidebar_collapsible":"icon"};
+
+        function readCookie(name) {
+          var match = document.cookie.split("; ").find(function(c) {
+            return c.startsWith(name + "=");
+          });
+          return match ? decodeURIComponent(match.split("=")[1]) : null;
+        }
+
+        function readLocal(name) {
+          try {
+            return window.localStorage.getItem(name);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function readPreference(key, fallback) {
+          var mode = PERSISTENCE[key];
+          var value = null;
+
+          if (mode === "localStorage") {
+            value = readLocal(key);
+          }
+
+          if (!value && (mode === "client-cookie" || mode === "server-cookie")) {
+            value = readCookie(key);
+          }
+
+          if (!value || typeof value !== "string") {
+            return fallback;
+          }
+
+          return value;
+        }
+
+        var rawMode = readPreference("theme_mode", DEFAULTS.theme_mode);
+        var rawPreset = readPreference("theme_preset", DEFAULTS.theme_preset);
+        var rawFont = readPreference("font", DEFAULTS.font);
+        var rawContentLayout = readPreference("content_layout", DEFAULTS.content_layout);
+        var rawNavbarStyle = readPreference("navbar_style", DEFAULTS.navbar_style);
+        var rawSidebarVariant = readPreference("sidebar_variant", DEFAULTS.sidebar_variant);
+        var rawSidebarCollapsible = readPreference("sidebar_collapsible", DEFAULTS.sidebar_collapsible);
+
+        var isValidMode = rawMode === "dark" || rawMode === "light" || rawMode === "system";
+        var mode = isValidMode ? rawMode : DEFAULTS.theme_mode;
+        var resolvedMode =
+          mode === "system" && window.matchMedia
+            ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+            : mode;
+        var preset = rawPreset || DEFAULTS.theme_preset;
+        var font = rawFont || DEFAULTS.font;
+        var contentLayout = rawContentLayout || DEFAULTS.content_layout;
+        var navbarStyle = rawNavbarStyle || DEFAULTS.navbar_style;
+        var sidebarVariant = rawSidebarVariant || DEFAULTS.sidebar_variant;
+        var sidebarCollapsible = rawSidebarCollapsible || DEFAULTS.sidebar_collapsible;
+
+        root.classList.toggle("dark", resolvedMode === "dark");
+        root.setAttribute("data-theme-mode", mode);
+        root.setAttribute("data-theme-preset", preset);
+        root.setAttribute("data-font", font);
+        root.setAttribute("data-content-layout", contentLayout);
+        root.setAttribute("data-navbar-style", navbarStyle);
+        root.setAttribute("data-sidebar-variant", sidebarVariant);
+        root.setAttribute("data-sidebar-collapsible", sidebarCollapsible);
+
+        root.style.colorScheme = resolvedMode === "dark" ? "dark" : "light";
+
+      } catch (e) {
+        console.warn("ThemeBootScript error:", e);
+      }
+    })();
+  0:{"P":null,"c":["","system","notify",""],"q":"","i":false,"f":[[["",{"children":["(main)",{"children":["system",{"children":["notify",{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/eba9231147484ecf.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/ec1cbf7728b6c488.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/b9fa7934b9fff7da.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-theme-mode":"light","data-theme-preset":"default","data-content-layout":"full-width","data-navbar-style":"sticky","data-sidebar-variant":"floating","data-sidebar-collapsible":"icon","data-font":"geist","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],"$L3"]}]]}],{"children":["$L4",{"children":["$L5",{"children":["$L6",{"children":["$L7",{},null,false,null]},null,false,"$@8"]},null,false,"$@8"]},null,false,null]},null,false,null],"$L9",false]],"m":"$undefined","G":["$a",[]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"QSHf8E5REcjI0rzcRg_eH"}
+b:I[38473,["6449","static/chunks/6449-c4ec6d79a8b80eb6.js","4905","static/chunks/4905-78e7fdd850021a7a.js","6609","static/chunks/6609-647a941f6bbf32c5.js","2032","static/chunks/2032-57bd35968d132c2e.js","623","static/chunks/623-cbd0175db844541b.js","3765","static/chunks/3765-505370f186160600.js","8133","static/chunks/8133-a06f857bb01e10ef.js","7177","static/chunks/app/layout-c17a3c82937d8962.js"],"IntlRuntimeProvider"]
+c:I[70872,["6449","static/chunks/6449-c4ec6d79a8b80eb6.js","4905","static/chunks/4905-78e7fdd850021a7a.js","6609","static/chunks/6609-647a941f6bbf32c5.js","2032","static/chunks/2032-57bd35968d132c2e.js","623","static/chunks/623-cbd0175db844541b.js","3765","static/chunks/3765-505370f186160600.js","8133","static/chunks/8133-a06f857bb01e10ef.js","7177","static/chunks/app/layout-c17a3c82937d8962.js"],"TooltipProvider"]
+d:I[86724,["6449","static/chunks/6449-c4ec6d79a8b80eb6.js","4905","static/chunks/4905-78e7fdd850021a7a.js","6609","static/chunks/6609-647a941f6bbf32c5.js","2032","static/chunks/2032-57bd35968d132c2e.js","623","static/chunks/623-cbd0175db844541b.js","3765","static/chunks/3765-505370f186160600.js","8133","static/chunks/8133-a06f857bb01e10ef.js","7177","static/chunks/app/layout-c17a3c82937d8962.js"],"PreferencesStoreProvider"]
+e:I[57121,[],""]
+f:I[74581,[],""]
+10:I[37145,["6449","static/chunks/6449-c4ec6d79a8b80eb6.js","8500","static/chunks/8500-330f262eb4bb79e9.js","4345","static/chunks/app/not-found-d1362451a4d76c72.js"],"default"]
+11:I[25044,["6449","static/chunks/6449-c4ec6d79a8b80eb6.js","4905","static/chunks/4905-78e7fdd850021a7a.js","6609","static/chunks/6609-647a941f6bbf32c5.js","2032","static/chunks/2032-57bd35968d132c2e.js","623","static/chunks/623-cbd0175db844541b.js","3765","static/chunks/3765-505370f186160600.js","8133","static/chunks/8133-a06f857bb01e10ef.js","7177","static/chunks/app/layout-c17a3c82937d8962.js"],"Toaster"]
+12:I[78616,[],"ClientSegmentRoot"]
+13:I[72252,["6449","static/chunks/6449-c4ec6d79a8b80eb6.js","4905","static/chunks/4905-78e7fdd850021a7a.js","1106","static/chunks/1106-44f5b6415ce545fb.js","6609","static/chunks/6609-647a941f6bbf32c5.js","3020","static/chunks/3020-e6a793d89880e6ee.js","2032","static/chunks/2032-57bd35968d132c2e.js","9289","static/chunks/9289-05b1346aef2138fd.js","8500","static/chunks/8500-330f262eb4bb79e9.js","623","static/chunks/623-cbd0175db844541b.js","1436","static/chunks/1436-bf8ebd7d58c047de.js","7793","static/chunks/7793-a1a465a2df56c338.js","6516","static/chunks/6516-c601c88053a8f3fb.js","1345","static/chunks/1345-ee4d8a43afd63d04.js","3704","static/chunks/3704-f71f9aee16c23e06.js","8133","static/chunks/8133-a06f857bb01e10ef.js","2076","static/chunks/app/(main)/layout-1dff14b5c890e764.js"],"default"]
+15:I[61304,[],"ClientPageRoot"]
+16:I[45621,["6449","static/chunks/6449-c4ec6d79a8b80eb6.js","4905","static/chunks/4905-78e7fdd850021a7a.js","1106","static/chunks/1106-44f5b6415ce545fb.js","6609","static/chunks/6609-647a941f6bbf32c5.js","3020","static/chunks/3020-e6a793d89880e6ee.js","2032","static/chunks/2032-57bd35968d132c2e.js","9289","static/chunks/9289-05b1346aef2138fd.js","6920","static/chunks/6920-63d03a8b43ae0004.js","3704","static/chunks/3704-f71f9aee16c23e06.js","6407","static/chunks/app/(main)/system/notify/page-917c5a235696d527.js"],"default"]
+19:I[90484,[],"OutletBoundary"]
+1a:"$Sreact.suspense"
+1d:I[90484,[],"ViewportBoundary"]
+1f:I[90484,[],"MetadataBoundary"]
+3:["$","body",null,{"className":"__variable_4355dc __variable_7637c5 __variable_57c4b3 __variable_7cab57 __variable_688d6a __variable_f90374 __variable_3bd776 __variable_ab26c3 __variable_7b379b __variable_ef117f __variable_408b50 __variable_84fa68 __variable_7e8b5a __variable_f01832 __variable_605a9a __variable_19198e __variable_26b12a __variable_0f5fd1 min-h-screen antialiased","children":["$","$Lb",null,{"children":["$","$Lc",null,{"children":["$","$Ld",null,{"themeMode":"light","themePreset":"default","contentLayout":"full-width","navbarStyle":"sticky","font":"geist","children":[["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L10",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L11",null,{}]]}]}]}]}]
+4:["$","$1","c",{"children":[null,["$","$L12",null,{"Component":"$13","slots":{"children":["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]},"serverProvidedParams":{"params":{},"promises":["$@14"]}}]]}]
+5:["$","$1","c",{"children":[null,["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+6:["$","$1","c",{"children":[null,["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+7:["$","$1","c",{"children":[["$","$L15",null,{"Component":"$16","serverProvidedParams":{"searchParams":{},"params":"$4:props:children:1:props:serverProvidedParams:params","promises":["$@17","$@18"]}}],null,["$","$L19",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]]}]
+1c:[]
+8:"$W1c"
+9:["$","$1","h",{"children":[null,["$","$L1d",null,{"children":"$L1e"}],["$","div",null,{"hidden":true,"children":["$","$L1f",null,{"children":["$","$1a",null,{"name":"Next.Metadata","children":"$L20"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+14:"$4:props:children:1:props:serverProvidedParams:params"
+17:{}
+18:"$4:props:children:1:props:serverProvidedParams:params"
+1e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+21:I[86869,[],"IconMark"]
+1b:null
+20:[["$","title","0",{"children":"ARTEX: Autonomous Penetration Testing Console"}],["$","meta","1",{"name":"description","content":"An LLM-driven system console for autonomous penetration testing"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?0116d6f7aac58c3d","type":"image/x-icon","sizes":"16x16"}],["$","link","3",{"rel":"icon","href":"/icon.png?c95f4adbae4c0b3f","type":"image/png","sizes":"1920x1920"}],["$","$L21","4",{}]]

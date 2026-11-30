@@ -39,7 +39,9 @@ Thumbs.db
 /artex.old
 /artex.failed
 /artex.upgrade.json
-/server/webui/dist/
+# NOTA: server/webui/dist/ sí se trackea (webui pre-compilado incluido en el repo
+# para que Android/Termux compile el binario sin rebuild de Node.js).
+# web/out/ se ignora porque es copia intermedia local (se sincroniza a server/webui/dist/).
 /dist/
 
 # JWT 签名密钥（运行时生成，存项目根，绝不提交）

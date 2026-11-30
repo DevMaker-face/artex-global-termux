@@ -28,6 +28,18 @@ chmod +x artex-termux-setup.sh
 #    First visit: go to /setup, enter setup token from logs
 ```
 
+### Pre-built Web UI
+
+The frontend (Next.js) is **pre-compiled and committed** in `artex-global/server/webui/dist/`, so the Go binary embeds it with `-tags embedui`. On Android/Termux the setup scripts detect this and skip the heavy Node.js build; they only rebuild the frontend if `server/webui/dist/` is missing.
+
+To rebuild the frontend from source:
+```bash
+cd ~/artex-global/web
+npm ci --include=dev
+NEXT_EXPORT=1 npm run build:static
+cp -r out/* ../server/webui/dist/
+```
+
 ## What Gets Installed
 
 | Component | Version | Purpose |
@@ -159,8 +171,8 @@ export OPENAI_API_KEY=dummy  # Required but unused
 This will:
 1. Stop ARTEX and PostgreSQL
 2. Pull latest changes from GitHub
-3. Rebuild frontend (Next.js static export)
-4. Recompile Go binary for android/arm64
+3. Rebuild frontend (Next.js static export) — skipped if `server/webui/dist/` is already present in the repo
+4. Recompile Go binary for android/arm64 (with `-tags embedui`)
 5. Update skills directory
 6. Restart ready for `~/run-artex.sh`
 
